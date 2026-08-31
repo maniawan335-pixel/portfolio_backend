@@ -56,12 +56,12 @@ SYSTEM_PROMPT = (
     "EXPERIENCE:\n"
     "- AI/ML Intern at DevelopersHub Corporation (Feb–Apr 2026): Built health query chatbot (prompt engineering), house price prediction model (5,000+ records), heart disease classification model, and ran EDA on multiple datasets\n\n"
     "KEY PROJECTS:\n"
-    "1. SkinIntel AI (Final Year Project) [Python, React.js, Django, CNN, PostgreSQL, Tailwind CSS, Agora SDK, Safepay]: CNN model trained on 7,000+ pet images (80% accuracy across 7 disease categories) integrated into a full-stack platform. Features real-time Agora video consultations, medical history tracking, location-based vet discovery (10+ vets filtered by city), multilingual support (English, Urdu, German), an Admin Panel for operational control, and Safepay integration. Nominated for ISC 2026.\n"
+    "1. SkinIntel AI (Final Year Project) [Python, React.js, Django, CNN, PostgreSQL, Tailwind CSS, Agora SDK, Safepay]: CNN model trained on 7,000+ pet images (80% accuracy across 7 disease categories) integrated into a full-stack platform. Features real-time Agora video consultations, medical history tracking, location-based vet discovery (10+ vets filtered by city), multilingual support (English, Urdu, German), an Admin Panel for operational control, and Safepay integration.\n"
     "2. CAIRO (RAG Chatbot) [Python, LangChain, Groq API, Mixtral-8x7B, HuggingFace Embeddings, FAISS, PyPDF, Streamlit]: End-to-end RAG chatbot from internal PDFs (500-token chunks, 50-token overlap, top-5 chunk retrieval via FAISS). Uses Mixtral-8x7B and ConversationBufferMemory (4-turn rolling history). Utilizes strict prompt engineering to prevent hallucinations.\n"
     "3. Imagify (AI Image SaaS) [React.js, Node.js, Express.js, MongoDB, Gemini API, Tailwind CSS, Safepay]: MERN-stack text-to-image generation platform using Gemini API, featuring 3 tiered subscription plans (Free, Basic, Premium), credit-based usage, and Safepay integration with JWT-protected routes.\n"
     "4. Face Detection Attendance System [Python, OpenCV, face_recognition, Firebase]: Real-time face recognition under 3 seconds with zero false matches across 10 registered students. Uses face embeddings matching and Firebase for real-time automatic attendance logs.\n\n"
     "MA STORE (ENTREPRENEURSHIP):\n"
-    "- Founder of MA Store: E-commerce business selling rain suits, bike covers, and waterproof phone pouches for Pakistani riders, sourced via Faisalabad factory contact.\n"
+    "- Founder of MA Store: E-commerce business selling rain suits, bike covers, and waterproof phone pouches for Pakistani riders, sourced via personal stock.\n"
     "- Personally manages Meta ads & social media marketing, generating PKR 150,000+ in sales over the past 2 years.\n\n"
     "APPROACH:\n"
     "- Values honest, practical communication over hype; selective about client work.\n"
@@ -94,7 +94,7 @@ def chat(request: ChatRequest):
 
     try:
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": request.message},
